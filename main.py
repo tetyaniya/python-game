@@ -28,6 +28,9 @@ ghost_timer = pygame.USEREVENT + 1
 pygame.time.set_timer(ghost_timer, 2500)  # Spawn a ghost every 2.5 seconds
 ghost_list_in_game = []
 
+bullet = pygame.image.load("images/bullet.png").convert_alpha()
+bullets = []
+
 walk_left = [
   pygame.image.load("images/player-left-1.png").convert_alpha(),
   pygame.image.load("images/player-left-2.png").convert_alpha(),
@@ -111,6 +114,18 @@ while running:
     bg_x -= 2
     if bg_x == -618:
       bg_x = 0
+
+    if keys[pygame.K_b]:
+      bullet_rect = bullet.get_rect(topleft=(player_x + 30, player_y + 10))
+      bullets.append(bullet_rect)
+
+    if bullets:
+      for (i, el) in enumerate(bullets):
+        screen.blit(bullet, (el.x, el.y))
+        el.x += 4
+
+        if el.x > 620:
+          bullets.pop(i)
   else:
     screen.fill((87, 88, 89))
     screen.blit(game_over_label, (180, 100))
@@ -125,6 +140,7 @@ while running:
       player_y = 250
       is_jumping = False
       jump_count = 8
+      bullets.clear()
 
   pygame.display.update()
 
