@@ -30,6 +30,7 @@ ghost_list_in_game = []
 
 bullet = pygame.image.load("images/bullet.png").convert_alpha()
 bullets = []
+bullets_left = []
 
 walk_left = [
   pygame.image.load("images/player-left-1.png").convert_alpha(),
@@ -67,6 +68,7 @@ while running:
     player_rect = walk_left[0].get_rect(topleft=(player_x, player_y))
 
     if ghost_list_in_game:
+      # додає лічильник до ітерованого об’єкта та повертає його як кортеж (індекс, елемент)
       for i, el in enumerate(ghost_list_in_game):
         el.x -= 8
         screen.blit(ghost, el)
@@ -74,6 +76,7 @@ while running:
         if el.x < -50:
           ghost_list_in_game.pop(i)
 
+        # чи не зіштовхнулись player з ghost
         if player_rect.colliderect(el):
           gamePlay = False
           bg_sounds.stop()
@@ -126,6 +129,13 @@ while running:
 
         if el.x > 620:
           bullets.pop(i)
+
+        if ghost_list_in_game:
+          for (j, ghost_el) in enumerate(ghost_list_in_game):
+            if el.colliderect(ghost_el):
+              bullets.pop(i)
+              ghost_list_in_game.pop(j)
+              break
   else:
     screen.fill((87, 88, 89))
     screen.blit(game_over_label, (180, 100))
