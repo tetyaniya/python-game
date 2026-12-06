@@ -30,7 +30,7 @@ ghost_list_in_game = []
 
 bullet = pygame.image.load("images/bullet.png").convert_alpha()
 bullets = []
-bullets_left = []
+bullets_left = 15
 
 walk_left = [
   pygame.image.load("images/player-left-1.png").convert_alpha(),
@@ -118,10 +118,6 @@ while running:
     if bg_x == -618:
       bg_x = 0
 
-    if keys[pygame.K_b]:
-      bullet_rect = bullet.get_rect(topleft=(player_x + 30, player_y + 10))
-      bullets.append(bullet_rect)
-
     if bullets:
       for (i, el) in enumerate(bullets):
         screen.blit(bullet, (el.x, el.y))
@@ -132,6 +128,7 @@ while running:
 
         if ghost_list_in_game:
           for (j, ghost_el) in enumerate(ghost_list_in_game):
+            # чи не зіштовхнулись bullet з ghost
             if el.colliderect(ghost_el):
               bullets.pop(i)
               ghost_list_in_game.pop(j)
@@ -159,6 +156,10 @@ while running:
       running = False
     if event.type == ghost_timer:
       ghost_list_in_game.append(ghost.get_rect(topleft=(620, 250)))
+    if gamePlay and event.type == pygame.KEYUP and event.key == pygame.K_b and bullets_left > 0:
+      bullet_rect = bullet.get_rect(topleft=(player_x + 30, player_y + 10))
+      bullets.append(bullet_rect)
+      bullets_left -= 1
 
   clock.tick(15)
 
